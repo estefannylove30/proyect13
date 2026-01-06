@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<!--
+  Archivo principal de la guía educativa.
+  Se usa para enseñar la estructura básica de un documento HTML y cómo organizar el contenido.
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guía HTML - Unidad Educativa Fiscal Dolores Sucre</title>
+  <!-- Enlace a la hoja de estilos -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Encabezado principal: muestra el título, logo y navegación -->
+  <header>
+    <!-- Zona de logo: combina imagen y textos de la institución -->
+    <div class="zona-logo">
+      <!-- Se usa la ruta real del logo guardado en la carpeta img -->
+      <img src="img/cropped-logo-dolores-sucre.png" alt="Logo Unidad Educativa Fiscal Dolores Sucre" class="logo-institucion">
+      <div class="texto-institucion">
+        <p class="institucion">Unidad Educativa Fiscal Dolores Sucre</p>
+        <p class="nombre-proyecto">Guía académica local</p>
+      </div>
+    </div>
+    <h1>Desarrollo de una guía educativa sobre el Lenguaje HTML</h1>
+    <p class="subtitulo-portada">Aprendiendo HTML para pensar como un programador</p>
+    <!--
+      Barra de navegación: permite moverse rápido por las secciones de la misma página.
+      Cada enlace apunta a un id de sección para practicar el uso de anclas.
+    -->
+    <nav class="nav-principal">
+      <!-- Botón que se usará en pantallas pequeñas para mostrar/ocultar el menú -->
+      <button class="boton-menu" aria-label="Mostrar u ocultar menú">Menú</button>
+      <ul class="lista-menu">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#pasos-basicos">Pasos básicos</a></li>
+        <li><a href="#pasos-intermedios">Pasos intermedios</a></li>
+        <li><a href="#pasos-avanzados">Pasos avanzados</a></li>
+        <li><a href="#ejercicios-logica">Ejercicios de lógica</a></li>
+        <li><a href="#juegos">Zona de juegos</a></li>
+        <li><a href="#glosario">Glosario</a></li>
+        <li><a href="#recursos-adicionales">Recursos adicionales</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Contenido principal de la página -->
+  <main>
+    <!-- Sección de bienvenida e introducción general -->
+    <section id="inicio" class="seccion">
+      <h2>Inicio</h2>
+      <p>
+        Bienvenido a esta guía educativa sobre HTML. Trabajaremos con HTML, CSS y JavaScript,
+        que son lenguajes de la web. HTML estructura, CSS da estilo y JavaScript añade interactividad.
+        Usaremos ejemplos sencillos y ejercicios de pensamiento lógico para que todo sea claro.
+      </p>
+      <p>
+        <strong>Idea clave:</strong> pensar como programador implica ordenar pasos, detectar errores
+        y probar soluciones. Cada sección traerá ejemplos y mini retos para practicar.
+      </p>
+      <p>
+        No importa si recién comienzas: iremos paso a paso con ejemplos claros. Esta guía se mantiene
+        en tu computadora (sin publicar en internet) para que practiques con confianza.
+      </p>
+      <button class="boton-cta" onclick="document.getElementById('pasos-basicos').scrollIntoView({behavior: 'smooth'});">
+        Comenzar ahora
+      </button>
+    </section>
+
+    <!-- Sección de conceptos básicos de HTML -->
+    <section id="pasos-basicos" class="seccion">
+      <h2>Pasos básicos</h2>
+      <p>
+        HTML (HyperText Markup Language) es un lenguaje de marcado, es decir, usa <em>etiquetas</em>
+        para señalar qué es cada parte del contenido. Una etiqueta es como un título en una libreta
+        que dice “Tarea” o “Notas”. Por ejemplo, <code>&lt;p&gt;</code> indica que viene un párrafo.
+      </p>
+      <p>
+        <strong>Estructura mínima:</strong> Doctype, <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>
+        y <code>&lt;body&gt;</code>. El <code>&lt;head&gt;</code> guarda datos invisibles como el título,
+        y el <code>&lt;body&gt;</code> contiene lo que el usuario ve.
+      </p>
+      <p>
+        Un <em>atributo</em> es un dato extra dentro de una etiqueta que cambia su comportamiento,
+        como el atributo <code>href</code> en un enlace. Es parecido a añadir “con queso” a la orden
+        de una hamburguesa: sigue siendo una hamburguesa, pero con un detalle extra.
+      </p>
+
+      <article class="subseccion">
+        <h3>Etiquetas básicas en acción</h3>
+        <ul>
+          <li><code>&lt;h1&gt; ... &lt;h6&gt;</code>: encabezados de distintos niveles.</li>
+          <li><code>&lt;p&gt;</code>: párrafos para texto.</li>
+          <li><code>&lt;a href="#ejemplo-enlace"&gt;</code>: enlaces que llevan a otra parte.</li>
+          <li><code>&lt;img src="ruta" alt="descripcion"&gt;</code>: imágenes con texto alternativo.</li>
+        </ul>
+        <p>
+          Ejemplo breve de página mínima:
+        </p>
+        <pre id="ejemplo-etiqueta">
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;title&gt;Mi primera página&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Hola, mundo&lt;/h1&gt;
+    &lt;p&gt;Este es mi primer párrafo.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+        </pre>
+        <p>
+          Revisa las definiciones de <a href="#glosario-etiqueta">etiqueta</a> y
+          <a href="#glosario-atributo">atributo</a> en el glosario para reforzar el concepto.
+        </p>
+      </article>
+
+      <!-- Ejemplo interactivo con explicación oculta que se mostrará con JavaScript -->
+      <article id="ejemplo-interactivo" class="subseccion">
+        <h3>Ejemplo interactivo: enlace con atributo</h3>
+        <p>
+          Observa el código y presiona el botón para ver la explicación paso a paso.
+        </p>
+        <pre id="ejemplo-enlace">
+&lt;a href="https://www.ejemplo.com"&gt;Visitar un sitio&lt;/a&gt;
+        </pre>
+        <button class="boton-explicacion" data-objetivo="explicacion-enlace">Mostrar explicación</button>
+        <div id="explicacion-enlace" class="caja-explicacion" hidden>
+          <p>
+            La etiqueta <code>&lt;a&gt;</code> crea un enlace. El atributo <code>href</code> indica
+            la dirección a la que queremos ir. En la vida diaria es como escribir una dirección en
+            el GPS para llegar a un lugar específico.
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Sección de temas intermedios para profundizar -->
+    <section id="pasos-intermedios" class="seccion">
+      <h2>Pasos intermedios</h2>
+      <p>
+        Aquí usamos etiquetas semánticas como <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>,
+        <code>&lt;section&gt;</code> y <code>&lt;footer&gt;</code>, que describen mejor el propósito
+        de cada parte. Es como etiquetar cajas con “libros”, “ropa” o “herramientas” para encontrar
+        todo rápido.
+      </p>
+      <article class="subseccion">
+        <h3>Estructura semántica</h3>
+        <p>
+          Un ejemplo sencillo usando listas y una tabla:
+        </p>
+        <pre id="ejemplo-semantica">
+&lt;section&gt;
+  &lt;h2&gt;Receta rápida&lt;/h2&gt;
+  &lt;ul&gt;
+    &lt;li&gt;Paso 1: Reunir ingredientes&lt;/li&gt;
+    &lt;li&gt;Paso 2: Mezclar&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;table&gt;
+    &lt;tr&gt;&lt;th&gt;Ingrediente&lt;/th&gt;&lt;th&gt;Cantidad&lt;/th&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Harina&lt;/td&gt;&lt;td&gt;2 tazas&lt;/td&gt;&lt;/tr&gt;
+  &lt;/table&gt;
+&lt;/section&gt;
+        </pre>
+        <p>
+          Nota: <code>&lt;ol&gt;</code> sirve para pasos con orden (1,2,3) y <code>&lt;ul&gt;</code>
+          para listas sin orden. Esto refuerza la idea de secuencias y organización.
+        </p>
+      </article>
+    </section>
+
+    <!-- Sección de conceptos más avanzados -->
+    <section id="pasos-avanzados" class="seccion">
+      <h2>Pasos avanzados</h2>
+      <p>
+        Aquí combinamos HTML con CSS para estilo y JavaScript para interactividad. CSS define colores,
+        tamaños y espaciado; JavaScript reacciona a eventos como un clic o un movimiento del mouse.
+        Un <em>evento</em> es una acción que sucede (ejemplo: presionar un botón), y una
+        <em>función</em> es un bloque de código que responde a esa acción.
+      </p>
+      <p>
+        Ejemplo de CSS sencillo (revisa <a href="#glosario-css">CSS</a> en el glosario):
+      </p>
+      <pre>
+button {
+  background-color: #0b4f6c;
+  color: white;
+}
+      </pre>
+
+      <article class="subseccion" id="ejemplo-evento">
+        <h3>Mini ejemplo de evento y función</h3>
+        <p>
+          Este botón se usará más adelante con JavaScript para mostrar un mensaje. Servirá para
+          ilustrar la relación evento (clic) + función (código que corre).
+        </p>
+        <button class="boton-ejemplo" id="boton-ejemplo-funcion">Presiona aquí</button>
+        <p id="mensaje-evento" class="mensaje-resultado" aria-live="polite"></p>
+        <p>
+          Consulta en el glosario qué significa <a href="#glosario-evento">evento</a>,
+          <a href="#glosario-funcion">función</a> y <a href="#glosario-variable">variable</a>.
+          Usaremos una variable para guardar el mensaje que se mostrará tras el clic.
+        </p>
+      </article>
+    </section>
+
+    <!-- Sección de ejercicios de lógica y pensamiento computacional -->
+    <section id="ejercicios-logica" class="seccion seccion-ejercicios">
+      <h2>Ejercicios de lógica</h2>
+      <p>
+        Practica orden de pasos, detección de errores y elección correcta. Estos ejercicios se pueden
+        resolver en papel antes de usar la computadora.
+      </p>
+      <p>
+        Habilidades de pensamiento computacional a reforzar:
+        <strong>Descomposición</strong> (dividir problemas), <strong>Secuenciación</strong> (orden correcto)
+        y <strong>Detección de errores</strong> (debugging).
+      </p>
+
+      <h3>Ejercicios sin computadora</h3>
+      <ol>
+        <li id="ejercicio-secuencia">Secuencia: escribe los pasos para preparar un sándwich, cuidando el orden.</li>
+        <li id="ejercicio-errores">Detecta errores: “Enciende la computadora después de cerrar el programa”. ¿Qué falta?</li>
+        <li id="ejercicio-algoritmo">Algoritmo: redacta en pseudocódigo cómo saludar a cada compañero al entrar al salón.</li>
+        <li>Ordena estos pasos para crear una página HTML (están desordenados):
+          <ul>
+            <li>Abrir el archivo en el navegador.</li>
+            <li>Crear un archivo con extensión .html.</li>
+            <li>Añadir la estructura básica con <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code> y <code>&lt;body&gt;</code>.</li>
+            <li>Escribir un título dentro de <code>&lt;title&gt;</code>.</li>
+            <li>Guardar los cambios.</li>
+          </ul>
+        </li>
+        <li>Encuentra errores en este pseudocódigo y corrígelos (¿falta algo? ¿el orden es correcto?):
+          <pre>
+Inicio
+  Mostrar "Escribe tu nombre"
+  Leer nombre
+  Mostrar "Hola"
+Fin
+          </pre>
+        </li>
+        <li>Algoritmo de la vida diaria: escribe en pasos numerados cómo preparar una clase corta (saludo, tema, ejemplo, práctica, despedida).</li>
+      </ol>
+
+      <!-- Test de opción múltiple con JavaScript -->
+      <div class="tarjeta-test">
+        <h3>Test rápido (interactivo)</h3>
+        <p>Selecciona la opción correcta sobre el orden de pasos al crear una página HTML.</p>
+        <form id="form-test">
+          <label>
+            <input type="radio" name="pregunta-html" value="opcion1">
+            Escribir CSS sin crear el archivo HTML.
+          </label>
+          <label>
+            <input type="radio" name="pregunta-html" value="opcion2">
+            Crear el archivo HTML, enlazar CSS y luego probar en el navegador.
+          </label>
+          <label>
+            <input type="radio" name="pregunta-html" value="opcion3">
+            Añadir imágenes sin texto alternativo y sin estructura.
+          </label>
+          <button type="button" id="boton-validar">Validar respuesta</button>
+        </form>
+        <p id="resultado-test" class="mensaje-resultado" aria-live="polite"></p>
+      </div>
+
+      <div class="tarjeta-test">
+        <h3>Pregunta rápida 1: etiqueta de párrafo</h3>
+        <p>¿Cuál es la etiqueta correcta para un párrafo en HTML?</p>
+        <form id="form-parrafo">
+          <label>
+            <input type="radio" name="pregunta-parrafo" value="opcion1">
+            &lt;paragraph&gt;
+          </label>
+          <label>
+            <input type="radio" name="pregunta-parrafo" value="opcion2">
+            &lt;p&gt;
+          </label>
+          <label>
+            <input type="radio" name="pregunta-parrafo" value="opcion3">
+            &lt;para&gt;
+          </label>
+          <button type="button" id="boton-parrafo">Comprobar</button>
+        </form>
+        <p id="resultado-parrafo" class="mensaje-resultado" aria-live="polite"></p>
+        <p class="nota-pensamiento">
+          Habilidad: detección de errores (debugging) al identificar etiquetas incorrectas.
+        </p>
+      </div>
+
+      <div class="tarjeta-test">
+        <h3>Pregunta rápida 2: parte visible de la página</h3>
+        <p>¿Qué etiqueta contiene el contenido visible de la página?</p>
+        <form id="form-body">
+          <label>
+            <input type="radio" name="pregunta-body" value="opcion1">
+            &lt;head&gt;
+          </label>
+          <label>
+            <input type="radio" name="pregunta-body" value="opcion2">
+            &lt;body&gt;
+          </label>
+          <label>
+            <input type="radio" name="pregunta-body" value="opcion3">
+            &lt;title&gt;
+          </label>
+          <button type="button" id="boton-body">Comprobar</button>
+        </form>
+        <p id="resultado-body" class="mensaje-resultado" aria-live="polite"></p>
+        <p class="nota-pensamiento">
+          Habilidad: secuenciación, porque reconoces qué parte del código se muestra al usuario.
+        </p>
+      </div>
+
+      <div class="tarjeta-test">
+        <h3>Pregunta rápida 3: idea de algoritmo</h3>
+        <p>¿Cuál opción describe mejor un algoritmo?</p>
+        <form id="form-algoritmo-opcion">
+          <label>
+            <input type="radio" name="pregunta-algoritmo" value="opcion1">
+            Una imagen decorativa sin texto alternativo.
+          </label>
+          <label>
+            <input type="radio" name="pregunta-algoritmo" value="opcion2">
+            Una secuencia de pasos ordenados para lograr un objetivo.
+          </label>
+          <label>
+            <input type="radio" name="pregunta-algoritmo" value="opcion3">
+            Un color de fondo para un botón.
+          </label>
+          <button type="button" id="boton-algoritmo">Comprobar</button>
+        </form>
+        <p id="resultado-algoritmo" class="mensaje-resultado" aria-live="polite"></p>
+        <p class="nota-pensamiento">
+          Habilidad: descomposición, porque los algoritmos permiten dividir un problema en pasos claros.
+        </p>
+      </div>
+    </section>
+
+    <!-- Zona de juegos lógicos e interactivos -->
+    <section id="juegos" class="seccion">
+      <h2>Zona de juegos</h2>
+      <p>
+        Estos juegos no son solo para divertirse: ayudan a practicar la lógica, entender algoritmos
+        y ver cómo las instrucciones en código se vuelven algo visible y jugable. Atrévete a probar,
+        equivocarte y volver a intentar.
+      </p>
+
+      <article class="subseccion">
+        <h3>Juego 1: Tres en raya (Tic-Tac-Toe)</h3>
+        <p>
+          Turno actual: <span id="turno-actual">X</span>
+        </p>
+        <div class="tablero-3raya" aria-label="Tablero de tres en raya">
+          <button class="casilla" data-indice="0" aria-label="Casilla 1"></button>
+          <button class="casilla" data-indice="1" aria-label="Casilla 2"></button>
+          <button class="casilla" data-indice="2" aria-label="Casilla 3"></button>
+          <button class="casilla" data-indice="3" aria-label="Casilla 4"></button>
+          <button class="casilla" data-indice="4" aria-label="Casilla 5"></button>
+          <button class="casilla" data-indice="5" aria-label="Casilla 6"></button>
+          <button class="casilla" data-indice="6" aria-label="Casilla 7"></button>
+          <button class="casilla" data-indice="7" aria-label="Casilla 8"></button>
+          <button class="casilla" data-indice="8" aria-label="Casilla 9"></button>
+        </div>
+        <p id="mensaje-3raya" class="mensaje-resultado" aria-live="polite"></p>
+        <button id="reiniciar-3raya" class="boton-explicacion">Reiniciar juego</button>
+        <p class="nota-pensamiento">
+          Reflexiona: ¿qué crees que hace el programa para saber quién ganó? Si quisieras un tablero
+          4x4, ¿qué cambiarías?
+        </p>
+      </article>
+
+      <article class="subseccion">
+        <h3>Juego 2: Snake (versión sencilla)</h3>
+        <p>
+          Practicamos causa y efecto, coordinación de eventos y predicción de movimientos. La serpiente
+          se mueve sola; usa las flechas para cambiar la dirección y comer la comida. Versión simplificada
+          sin colisiones con su propio cuerpo.
+        </p>
+        <p>Puntaje: <span id="puntaje-snake">0</span></p>
+        <div class="panel-snake">
+          <button id="boton-snake" class="boton-explicacion">Iniciar / Pausar</button>
+          <button id="reiniciar-snake" class="boton-explicacion">Reiniciar</button>
+        </div>
+        <div id="tablero-snake" class="tablero-snake" aria-label="Zona de juego Snake"></div>
+        <p class="nota-pensamiento">
+          Reflexiona: ¿qué pasa si no actualizamos la posición de la serpiente en cada intervalo?
+          ¿Cómo sabría el juego dónde dibujarla?
+        </p>
+      </article>
+    </section>
+
+    <!-- Sección con definiciones de términos clave -->
+    <section id="glosario" class="seccion">
+      <h2>Glosario</h2>
+      <!-- Cada término se vincula a un ejemplo práctico mediante anclas internas -->
+      <dl class="lista-glosario">
+        <div class="tarjeta-glosario">
+          <dt id="glosario-html"><a href="#ejemplo-etiqueta">HTML</a></dt>
+          <dd>Lenguaje de marcado para estructurar páginas web; ejemplo: ver estructura mínima.</dd>
+        </div>
+        <div class="tarjeta-glosario">
+          <dt id="glosario-css"><a href="#ejemplo-semantica">CSS</a></dt>
+          <dd>Lenguaje de estilos para dar diseño y presentación; se aplicará en la Fase 2.</dd>
+        </div>
+        <div class="tarjeta-glosario">
+          <dt id="glosario-js"><a href="#ejemplo-evento">JavaScript</a></dt>
+          <dd>Lenguaje que agrega interactividad; lo usaremos para mostrar mensajes al hacer clic.</dd>
+        </div>
+        <div class="tarjeta-glosario">
+          <dt id="glosario-etiqueta"><a href="#ejemplo-interactivo">Etiqueta</a></dt>
+          <dd>Elemento de HTML que delimita contenido; ejemplo: <code>&lt;a&gt;</code> para enlaces.</dd>
+        </div>
+        <div class="tarjeta-glosario">
+          <dt id="glosario-atributo"><a href="#ejemplo-interactivo">Atributo</a></dt>
+          <dd>Dato extra en una etiqueta; ejemplo: <code>href</code> en un enlace.</dd>
+        </div>
+        <div class="tarjeta-glosario">
+          <dt id="glosario-algoritmo"><a href="#ejercicio-algoritmo">Algoritmo</a></dt>
+          <dd>Secuencia ordenada de pasos para resolver un problema; ver ejercicio de pseudocódigo.</dd>
+        </div>
+        <div class="tarjeta-glosario">
+          <dt id="glosario-variable"><a href="#mensaje-evento">Variable</a></dt>
+          <dd>Espacio para guardar datos que pueden cambiar; se usará en los ejemplos de JS.</dd>
+        </div>
+        <div class="tarjeta-glosario">
+          <dt id="glosario-funcion"><a href="#ejemplo-evento">Función</a></dt>
+          <dd>Bloque de código que realiza una tarea; responderá al clic del botón de ejemplo.</dd>
+        </div>
+        <div class="tarjeta-glosario">
+          <dt id="glosario-evento"><a href="#ejemplo-evento">Evento</a></dt>
+          <dd>Acción que sucede y se detecta; ejemplo: el clic en el botón “Presiona aquí”.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Sección de recursos recomendados -->
+    <section id="recursos-adicionales" class="seccion">
+      <h2>Recursos adicionales</h2>
+      <p>Puedes consultar estas fuentes para ampliar tus conocimientos (solo referencia de estudio local):</p>
+      <ul>
+        <li>Documentación HTML en MDN Web Docs</li>
+        <li>Guía de CSS en MDN Web Docs</li>
+        <li>Introducción a JavaScript en sitios educativos</li>
+        <li>Foros y comunidades de aprendizaje colaborativo</li>
+      </ul>
+    </section>
+
+    <!-- Sección opcional de créditos académicos -->
+    <section id="creditos" class="seccion">
+      <h2>Créditos</h2>
+      <p>
+        Proyecto académico local desarrollado para estudiantes de bachillerato técnico en informática
+        de la Unidad Educativa Fiscal Dolores Sucre. Este material se usa para practicar HTML, CSS y
+        JavaScript en un entorno sin conexión ni publicación en línea.
+      </p>
+    </section>
+  </main>
+
+  <!-- Pie de página: información básica del proyecto académico -->
+  <footer>
+    <p>Proyecto académico: Guía HTML | Unidad Educativa Fiscal Dolores Sucre</p>
+  </footer>
+
+  <!-- Enlace al archivo de JavaScript -->
+  <script src="js/script.js"></script>
+</body>
+</html>

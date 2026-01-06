@@ -1,0 +1,390 @@
+/* 
+  Hoja de estilos principal.
+  Objetivo: diseño limpio, legible y con pequeñas transiciones para motivar al estudiante.
+*/
+
+/* Estilos base para tipografía y espaciados generales */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f4f6fb;
+  color: #1f2933;
+  line-height: 1.6;
+}
+
+/* Contenedor principal */
+main {
+  padding: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Encabezado con título del proyecto y logo */
+header {
+  background-color: #0b4f6c;
+  color: #ffffff;
+  padding: 1.5rem;
+}
+
+/* Zona de logo: imagen + textos alineados */
+.zona-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.logo-institucion {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  border-radius: 8px;
+  background-color: #ffffff;
+  padding: 6px;
+}
+
+.texto-institucion {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.institucion {
+  margin: 0;
+  font-weight: 700;
+}
+
+.nombre-proyecto {
+  margin: 0;
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+header h1 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.7rem;
+}
+
+.subtitulo-portada {
+  margin: 0 0 1rem 0;
+  font-size: 1.05rem;
+  color: #f1f5f9;
+}
+
+/* Barra de navegación: estilos y distribución de elementos */
+.nav-principal {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.boton-menu {
+  display: none; /* Se mostrará en pantallas pequeñas */
+  background-color: #f4a261;
+  color: #1f2933;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.lista-menu {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0;
+}
+
+/* Transición: suaviza el cambio de color y posición al hacer hover en enlaces */
+.lista-menu a {
+  color: #ffffff;
+  text-decoration: none;
+  background-color: rgba(255, 255, 255, 0.12);
+  padding: 0.4rem 0.7rem;
+  border-radius: 4px;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.lista-menu a:hover,
+.lista-menu a:focus {
+  background-color: rgba(255, 255, 255, 0.25);
+  transform: translateY(-1px);
+}
+
+/* Bloques de sección con fondo blanco y sombra suave */
+.seccion {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin: 1rem 0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  /* Transición: suaviza el cambio al hacer hover en las tarjetas */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.seccion:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+}
+
+.seccion h2 {
+  margin-top: 0;
+  color: #0b4f6c;
+}
+
+.subseccion h3 {
+  color: #1f2933;
+  margin-bottom: 0.5rem;
+}
+
+/* Estilo para listas de ejercicios y glosario */
+.seccion-ejercicios ol {
+  padding-left: 1.2rem;
+}
+
+.lista-glosario {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+
+.tarjeta-glosario {
+  background-color: #f1f5f9;
+  border-radius: 8px;
+  padding: 1rem;
+  border: 1px solid #d8e0ea;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tarjeta-glosario:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.07);
+}
+
+.tarjeta-glosario dt {
+  font-weight: 700;
+}
+
+.tarjeta-glosario a {
+  color: #0b4f6c;
+  text-decoration: none;
+}
+
+.tarjeta-glosario a:hover,
+.tarjeta-glosario a:focus {
+  text-decoration: underline;
+}
+
+/* Estilo para bloques de código */
+pre {
+  background-color: #0b1622;
+  color: #e0f4ff;
+  padding: 1rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 0.95rem;
+}
+
+code {
+  background-color: #eef2f7;
+  padding: 0.1rem 0.25rem;
+  border-radius: 4px;
+}
+
+/* Tarjetas de tests y ejercicios interactivos */
+.tarjeta-test {
+  background-color: #f9fafb;
+  border: 1px solid #d8e0ea;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-top: 1rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tarjeta-test:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.07);
+}
+
+.tarjeta-test label {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+/* Botones comunes para acciones */
+.boton-explicacion,
+.boton-ejemplo,
+#boton-validar,
+#boton-parrafo,
+#boton-body,
+#boton-algoritmo {
+  background-color: #0b4f6c;
+  color: #ffffff;
+  border: none;
+  padding: 0.65rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  /* Transición: suaviza cambios de color y tamaño al pasar el mouse */
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.boton-explicacion:hover,
+.boton-ejemplo:hover,
+#boton-validar:hover,
+#boton-parrafo:hover,
+#boton-body:hover,
+#boton-algoritmo:hover {
+  background-color: #0d638a;
+  transform: translateY(-1px);
+}
+
+/* Cajas de explicación que se mostrarán/ocultarán con JS */
+.caja-explicacion {
+  background-color: #eef6ff;
+  border: 1px solid #c7ddf5;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-top: 0.75rem;
+}
+
+.mensaje-resultado {
+  font-weight: 700;
+  margin-top: 0.5rem;
+  color: #0b4f6c;
+}
+
+.nota-pensamiento {
+  margin: 0.25rem 0 0 0;
+  font-size: 0.95rem;
+  color: #374151;
+}
+
+/* Tablero de tres en raya */
+.tablero-3raya {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  max-width: 320px;
+  margin: 0.75rem 0;
+}
+
+.casilla {
+  aspect-ratio: 1 / 1;
+  background-color: #e9eef5;
+  border: 2px solid #0b4f6c;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #0b4f6c;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.casilla:hover {
+  background-color: #d8e4f3;
+  transform: translateY(-2px);
+}
+
+/* Controles y tablero de Snake */
+.panel-snake {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.tablero-snake {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+  max-width: 320px;
+  background-color: #0b1622;
+  padding: 6px;
+  border-radius: 10px;
+}
+
+.celda-snake {
+  background-color: #1f2933;
+  aspect-ratio: 1 / 1;
+  border-radius: 4px;
+}
+
+.celda-snake.serpiente {
+  background-color: #22c55e;
+}
+
+.celda-snake.comida {
+  background-color: #f97316;
+}
+
+/* Pie de página con contraste suficiente */
+footer {
+  text-align: center;
+  padding: 1rem;
+  background-color: #0b4f6c;
+  color: #ffffff;
+}
+
+/* Botón de llamada a la acción en la portada */
+.boton-cta {
+  background-color: #f4a261;
+  color: #1f2933;
+  border: none;
+  padding: 0.8rem 1.2rem;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.boton-cta:hover {
+  background-color: #f6b37b;
+  transform: translateY(-2px);
+}
+
+/* Reglas responsive: menú, portada y espaciados en pantallas pequeñas */
+@media (max-width: 768px) {
+  header {
+    padding: 1rem;
+  }
+
+  main {
+    padding: 1rem;
+  }
+
+  .nav-principal {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .boton-menu {
+    display: inline-block;
+  }
+
+  .lista-menu {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    gap: 0.3rem;
+  }
+
+  /* Cuando JS agregue la clase menu-abierto se mostrará el listado */
+  .menu-abierto .lista-menu {
+    display: flex;
+  }
+
+  .lista-menu a {
+    display: block;
+    width: 100%;
+  }
+
+  .zona-logo {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
